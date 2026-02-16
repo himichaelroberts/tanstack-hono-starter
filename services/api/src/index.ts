@@ -45,9 +45,28 @@ app.get("/api/health", (c) => {
   });
 });
 
-// Start server
-const port = parseInt(process.env.PORT || "8000", 10);
+// Find an available port starting from the preferred one
+async function findPort(preferred: number): Promise<number> {
+  const net = await import("node:net");
+  return new Promise((resolve) => {
+    const server = net.createServer();
+    server.listen(preferred, () => {
+      server.close(() => resolve(preferred));
+    });
+    server.on("error", () => {
+      resolve(findPort(preferred + 1));
+    });
+  });
+}
 
-serve({ fetch: app.fetch, port }, () => {
-  logger.info(`Server running on http://localhost:${port}`);
+// Start server
+const preferredPort = parseInt(process.env.PORT || "8000", 10);
+
+findPort(preferredPort).then((port) => {
+  serve({ fetch: app.fetch, port }, () => {
+    logger.info(`Server running on http://localhost:${port}`);
+    if (port !== preferredPort) {
+      logger.info(`Port ${preferredPort} was in use, using ${port} instead`);
+    }
+  });
 });
