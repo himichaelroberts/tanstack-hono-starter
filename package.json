@@ -1,0 +1,27 @@
+{
+  "name": "tanstack-hono-starter",
+  "version": "0.1.0",
+  "description": "Fullstack starter: Hono + tRPC + TanStack Router + React 19 + Tailwind + Radix UI",
+  "private": true,
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "workspaces": [
+    "services/*"
+  ],
+  "scripts": {
+    "dev": "pnpm --parallel --filter=@starter/api --filter=@starter/web run dev",
+    "build": "pnpm --filter=@starter/web run build && pnpm --filter=@starter/api run build",
+    "start": "pnpm --filter=@starter/api run start",
+    "test": "pnpm --recursive run test",
+    "type-check": "tsc --noEmit",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.21",
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.0"
+  }
+}
